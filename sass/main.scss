@@ -1,0 +1,3079 @@
+@import './colors';
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+html {
+    font-size: 60.5%;
+    position: relative;
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    width: 100%;
+    -webkit-overflow-scrolling: touch; /* Fix dla płynności na iOS */
+    
+}
+
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+
+body {
+ font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #333; /* Ciemny szary zamiast czystej czerni - wygląda bardziej pro */
+
+  font-size: 1.6rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overflow-x: hidden;
+    width: 100%;
+  
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.cta-button{
+   margin-top: 1.5em;
+        padding: 0.7em 1.2em;
+        font-weight: bold;
+    
+        font-weight: 800;   /* wagę 700 importowaliśmy */
+        text-transform: uppercase;
+        text-decoration: none;
+        color: $navy;
+        background-color: $accent;
+          transform: skewX(-15deg);
+        font-size: 1.5rem;
+        transition: all .3s ease-in;
+}
+.cta-button:hover{
+  background-color: $gold;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:focus, a:hover {
+  text-decoration: underline;
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+
+.white-block{
+    position: absolute;
+    height: 40px;
+    width: 90%;
+background-color: $white-t;
+    overflow: hidden;
+    border: transparent;
+    z-index: 100;
+}
+
+
+.white-block-left{
+    bottom: 0;
+    left: -50px;
+    transform: skew(45deg);
+    border: transparent;
+}
+
+.white-block-white{
+    position: absolute;
+    height: 40px;
+    width: 75%;
+background-color: white;
+    overflow: hidden;
+    border: transparent;
+    z-index: 100;
+}
+
+.white-block-right{
+    top: 0;
+    left: -50px;
+    transform: skew(-45deg);
+    border: transparent;
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+ .offer-decoration {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            color: $bcg;
+            font-weight: bold;
+            margin-bottom: 0.2em;
+
+            .offer-decoration-text {
+                margin-left: 0.5em;
+                 font-family: 'Montserrat', sans-serif;
+                  font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            hr {
+                width: 40px;
+                height: 2px;
+                background-color: $accent;
+                border: none;
+            }
+        }
+
+        .offer-title {
+            font-size: 2.5rem;
+            color: $bcg;
+           font-family: 'Montserrat', sans-serif;
+    font-weight: 800; /* Extra Bold dla mocnego uderzenia */
+    text-transform: uppercase; /* Opcjonalnie: napisy drukowanymi literami wyglądają bardzo pro */
+    letter-spacing: -1px; /* Delikatne ściśnięcie liter dodaje nowoczesności */
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 0.5em;
+        }
+
+$dark: #0f172a;
+$slate-400: #94a3b8;
+$slate-300: #cbd5e1;
+
+.promotion-section {
+  padding: 6em 1.5em;
+  background: $white-t;
+
+ 
+  .slider-wrapper {
+    position: relative;
+    margin-top: 3em;
+    &:hover .nav-arrow { opacity: 1; }
+
+    .slider-main {
+      overflow: hidden;
+      background: $navy;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .slides-container {
+      display: flex;
+      transition: transform 0.7s ease-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      display: flex;
+      flex-direction: column;
+      @media (min-width: 768px) { flex-direction: row; }
+
+      .slide-content {
+        flex: 1;
+        padding: 3em 1.5em;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+         @media (min-width: 992px) { padding: 3em 2.5em; }
+        @media (min-width: 1200px) { padding: 5em 3em; }
+
+        .badge {
+          background: $white-t;
+          color: $navy;
+          font-weight: bold;
+          padding: 0.3em 1em;
+          transform: skewX(-15deg);
+          font-size: 1.1rem;
+          width: fit-content;
+          margin-bottom: 0.5em;
+           @media (min-width: 992px) {font-size: 1.2rem;}
+        }
+
+        h4 { color: white; font-size: 1.8rem; font-weight: bold; margin: 0.5em 0; @media (min-width: 992px) { font-size: 2.8rem; margin: 0;} @media (min-width: 1200px) { font-size: 3.5rem; } }
+        p { color: $slate-400; font-size: 1.4rem; margin-bottom: 1.5rem; @media (min-width: 992px) { font-size: 1.65rem; }  }
+        
+        .cta-button {
+          background: $gold;
+          color: $navy;
+          text-decoration: none;
+          font-size: 1.4rem;
+          font-weight: bold;
+          transform: skewX(-15deg);
+          font-weight: bold;
+          padding: 0.6em 1.2em;
+          width: fit-content;
+          transition: 0.3s;
+          &:hover { background: white; transform: skewX(0);}
+          
+           @media (min-width: 992px) {font-size: 1.6rem; padding: 0.5em 1.5em;}
+        }
+      }
+
+      .slide-image {
+        flex: 1;
+       
+        @media (min-width: 768px) { height: auto; }
+        img { width: 100%; height: 100%; object-fit: cover; }
+      }
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      background: $bcg;
+      backdrop-filter: blur(4px);
+      border: none;
+      color: $white-t;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      svg { width: 3rem; height: 3rem; }
+      &:hover { background: rgba(255,255,255,0.2); }
+      &.prev { left: -1rem; }
+      &.next { right: -1rem; }
+    }
+
+    .dots-container {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 2em;
+      .dot {
+        width: 1rem;
+        height: 1rem;
+        border-radius: 50%;
+        background: $slate-400;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        &.active { background: $gold; width: 2rem; border-radius: 1rem; }
+      }
+       @media (min-width: 992px) { margin-top: 1.5em; gap: 0.95rem;
+        .dot{
+          width: 1.1rem;
+          height: 1.1rem;
+           &.active { background: $gold; width: 2.5rem; border-radius: 1rem; }
+        }
+      }
+    }
+  }
+}
+
+.top-section{
+  position: relative;
+ 
+  overflow: hidden;
+  .navbar{ 
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transform: translateY(0); /* Domyślnie widoczna */
+    transition: transform 0.3s ease-in-out;
+   
+    .navbar-mobile{
+        position: relative;
+        padding: 0.8em 0.5em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+       
+        z-index: 10;
+         
+        .logo-link{
+            text-decoration: none;
+            padding: 0.5em;
+            .logo-photo{
+                width: 100px;
+                height: 100%;
+            }
+        }
+      .navbar-toggle {
+  position: relative;
+  display: flex;
+  z-index: 1000;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 48px;
+  width: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 12px 8px; // Skorygowany padding dla lepszej symetrii
+
+  span {
+    display: block;
+    height: 3px;
+    background-color: $white-t;
+    border-radius: 4px;
+    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+  }
+
+  // Stan spoczynku - schodki
+  span:nth-child(1) { width: 36px; }
+  span:nth-child(2) { width: 28px; }
+  span:nth-child(3) { width: 20px; }
+
+  // Stan otwarty - elegancki X
+  &.open {
+    span {
+      width: 100% !important; // Wszystkie linie stają się równe
+    }
+
+    span:nth-child(1) {
+      transform: translateY(13px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(-20px); // Odlatuje w bok zamiast tylko znikać
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-2px) rotate(-45deg);
+    }
+  }
+}
+    }  
+    .menu-mobile{
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100vw;
+        transform: translateY(-100%);
+        background-color: $bcg;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        flex-direction: column;
+        padding: 4.5em 1em 1em;
+        overscroll-behavior: contain;
+        overflow: hidden;
+        z-index: 0;
+        .menu-mobile-list{
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            margin-top: 3.5em;
+            padding-top: 1em;
+            .menu-item{
+                list-style: none;
+                padding: 1em;
+                border-bottom: 2px solid #031f41;
+                opacity: 0;
+                transform: translateY(-20px);
+                transition: opacity .5s ease, transform .5s ease;
+                .menu-link{
+                    text-decoration: none;
+                    color: $white-t;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                }
+            }
+            .show{
+            opacity: 1;
+            transform: translateY(0);
+          }
+             .menu-item:last-child{
+                border-bottom: none;
+             }
+        }
+        .booking{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin: 2em 0 1.5em;
+            align-items: center;
+            .booking-link{
+                text-decoration: none;
+                color: $white-t;
+                padding: 0.7em 1em;
+                border-radius: 30px;
+                font-weight: bold;
+                text-transform: uppercase;
+                font-size: 1.4rem;
+                letter-spacing: 0.8px;
+                i{
+                    margin-right: 0.2em;
+                }
+            }
+            .booking-meet{
+                background-color: $accent;
+            }
+            .booking-phone{
+                background-color: $accent-red;
+            }
+        }
+    }
+    .menu-open {     
+      transform: translateY(0);    
+      box-shadow: 0 100vh 0 100vh rgba(0, 0, 0, 0.7); 
+  
+  // Zapewnia, że cień płynnie się pojawia wraz z menu
+  transition: transform .3s ease, box-shadow .3s ease;
+    }
+    
+ 
+  }
+   .navbar.sticky-fixed {
+  position: fixed;
+    top: 0;
+    left: 0; // Dodaj to, by uniknąć przesunięć
+    width: 100%;
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+ 
+   
+  .navbar.scrolled-bg {
+      background-color: $bcg;
+  }
+  .navbar.sticky-hidden {
+    transform: translateY(-110%);
+  }
+ 
+  .navbar-desktop{
+    display: none;
+  }
+  .site-header{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-image: url(../img/dokaryan-auto-repair-3691962_1280.jpg);
+    background-position: left;
+    background-size: cover;
+    position: relative;
+    z-index: 0;
+    border: none;
+    border: transparent ;
+   .bcg-shadow{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -5;
+    background: linear-gradient(135deg, rgba(4, 23, 48, 0.8) 0%, rgba(10, 40, 80, 0.8) 100%);
+   }
+   .header-box{
+    z-index: 5;
+    padding: 1em;
+    position: relative;
+    z-index: 100;
+      .offer-decoration-header {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            color: $white-t;
+            font-weight: bold;
+            margin-bottom: 0.3em;
+
+            .offer-decoration-text-header {
+                margin-left: 0.5em;
+                font-size: 1.2rem;
+                  font-family: 'Montserrat', sans-serif;
+    font-weight: 800; /* Extra Bold dla mocnego uderzenia */
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            hr {
+                width: 80px;
+                height: 2px;
+                background-color: $accent;
+                border: none;
+            }
+        }
+    .header-title{
+      color: $white-t;
+      font-size: 2.9rem;
+      font-family: 'Montserrat', sans-serif;
+    font-weight: 800; /* Extra Bold dla mocnego uderzenia */
+      text-transform: uppercase;
+    }
+    .header-text{
+      font-size: 1.8rem;
+      color: $white-t;
+    }
+    .google-reviews-widget {
+      position: absolute;
+  display: inline-block;
+  bottom: -100px;
+  right: 20px;
+  padding: 1em 0.8em;
+  background: #f3f7fc;
+  border-radius: 16px; // Zaokrąglony kształt pigułki
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+     background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #fbbf24; // Twój kolor secondary
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .widget-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .google-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .reviews-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stars {
+    color: #fbbf24; // Złote gwiazdki
+    font-size: 1rem;
+    display: flex;
+    gap: 2px;
+   
+  }
+ .fa-star-half-stroke {
+      
+      filter: drop-shadow(0 0 1px rgba(0,0,0,0.1));
+    }
+  .rating-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #475569;
+    
+    strong {
+      color: #1e293b;
+    }
+  }
+}
+    .header-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      .header-link{
+        margin-top: 1.5em;
+        padding: 0.7em 1.2em;
+        font-weight: bold;
+    
+  font-weight: 800;   /* wagę 700 importowaliśmy */
+        text-transform: uppercase;
+        text-decoration: none;
+        color: $white-t;
+          transform: skewX(-15deg);
+        font-size: 1.5rem;
+        transition: all .3s ease-in;
+      }
+      
+      .header-link-contact{
+       background-color: $accent;
+        color: $bcg;
+       
+      }
+      .header-link-booking{
+        border: 2px solid $white-t;
+      }
+       .header-link-booking:hover{
+        background-color: $white-t;
+        color: $bcg;
+       }
+      .header-link-contact:hover{
+        background-color: $gold;
+        
+      }
+    }
+   }
+   
+
+  }
+  
+}
+.counter-section{
+  padding: 3em 2em;
+  background-color: $white-t;
+  .counters-list{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    .counter-item{
+      list-style: none;
+      margin-top: 1.5em;
+      .counter{
+        font-size: 5rem;
+        color: $bcg;
+        font-family: 'Poppins', sans-serif;
+  font-weight: 700;   /* wagę 700 importowaliśmy */
+      text-transform: uppercase;
+      
+      }
+      .counter-info{
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: $text;
+      }
+    }
+  }
+}
+.offer-section {
+    padding: 6em 2em;
+    background-color: #f8f9fa;
+    position: relative;
+ 
+
+    .offer-header {
+        text-align: center;
+        margin-bottom: 3em;
+        .offer-decoration {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            color: $bcg;
+            font-weight: bold;
+            margin-bottom: 0.3em;
+
+            .offer-decoration-text {
+                margin-left: 0.5em;
+                font-size: 1.4rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            hr {
+                width: 40px;
+                height: 2px;
+                background-color: $accent;
+                border: none;
+            }
+        }
+
+        .offer-title {
+            font-size: 2.5rem;
+            color: $bcg;
+          
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 0.5em;
+        }
+
+        .offer-subtitle {
+            color: $text;
+              margin: 0 auto;
+              font-weight: bold;
+        }
+    }
+    .offer-grid {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        .offer-card {
+            background-color: $white-t;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;  
+           
+            border: 2px solid transparent;
+            margin-bottom: 2em;
+            &:hover {
+                  .offer-image {
+                    transform: scale(1.1);
+                }
+            }
+
+            .offer-card-header {
+                text-align: center;
+                margin-bottom: 1.5em;
+                overflow: hidden;
+
+                .offer-image-wrapper {
+                    width: 100%;
+                    height: 280px;
+                    margin-bottom: 1.5em;
+                    overflow: hidden;
+                    position: relative;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                    .offer-image-shadow{
+                      position: absolute;
+                      top: 0;
+                      left: 0;
+                      right: 0;
+                      bottom: 0;
+                      z-index: 0;
+                      background-color: rgba(7, 37, 77, 0.7);
+                    }
+                    .offer-image {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        z-index: 5;
+                        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+                }
+
+                .offer-card-title {
+                    font-size: 2.2rem;
+                    color: $bcg;
+                 
+                    font-weight: 800;
+                    text-transform: uppercase;
+                }
+            }
+
+            .offer-card-body {
+              padding: 0em 2em;
+              margin-bottom: 2.5em;
+
+                .offer-services-list {
+                    list-style: none;
+
+                    .offer-service-item {
+                        display: flex;
+                        align-items: flex-start;
+                        margin-bottom: 1em;
+                        font-size: 1.6rem;
+                        font-weight: bold;
+                        color: $text;
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+
+                        i {
+                            color: $bcg;
+                            font-size: 2rem;
+                            margin-right: 0.5em;
+                            margin-top: 0.2em;
+                        }
+
+                        span {
+                            flex: 1;
+                        }
+                    }
+                }
+            }
+
+            .offer-card-footer {
+                text-align: center;
+              padding: 0 0 2em;
+                .offer-btn {
+                    display: inline-block;
+                    padding: 0.8em 2.5em;
+                    background-color: $bcg;
+                    color: $white-t;
+                     transform: skewX(-15deg);
+                    text-decoration: none;
+                     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); // shadow-2xl
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    font-size: 1.5rem;
+                    transition: all 0.3s ease;
+                    letter-spacing: 0.5px;
+
+                    &:hover {
+                        background-color: #031f41;
+                        transform: scale(1.05);
+                        text-decoration: none;
+                    }
+                }
+
+                .offer-btn-featured {
+                    background-color: $accent;
+                    color: $bcg;
+
+                    &:hover {
+                        background-color: $gold;
+                    }
+                }
+            }
+            &.offer-card-featured {
+                background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+
+                .offer-image-wrapper {
+                    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+                }
+            }
+        }
+    }
+}
+.about-section{
+  padding: 6em 2em;
+  background-color: $navy;
+  .about-wrapper{
+    .image-showcase {
+  position: relative;
+      max-width: 400px;
+      max-height: 500px;
+      margin: 0 auto;
+  .accent-box {
+    position: absolute;
+    top: -1rem;    // ok. 16px
+    left: -1rem;
+    width: 150px;   // w-24
+    height: 100px;  // h-24
+    background-color: $gold;
+   
+    z-index: 0;
+  }
+
+  // Główne zdjęcie
+  .main-photo {
+    position: relative;
+    z-index: 10;
+    width: 300px;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); // shadow-2xl
+  }
+
+  // Ciemna plakietka (-bottom-6 -right-6)
+  .experience-stat {
+    position: absolute;
+    bottom: -3.5rem; // ok. 24px
+    right: -1.5rem;
+    background-color: $navy;
+    padding: 1rem;   // p-8
+   
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); // shadow-xl
+    z-index: 20;
+    color: $white-t;
+
+    .stat-number {
+      display: block;
+      font-size: 2.5rem; // text-4xl
+      font-weight: bold;
+      color: $gold;
+    }
+
+    .stat-label {
+      font-size: 1rem; // text-sm
+      font-weight: 300;    // font-light
+      text-transform: uppercase;
+      letter-spacing: 0.1em; // tracking-widest
+      white-space: nowrap;
+    }
+  }
+}
+    .about-content-side{
+      margin-top: 5.5em;
+       .offer-decoration {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            color: $slate-400;
+            font-weight: bold;
+            margin-bottom: 0.3em;
+
+            .offer-decoration-text {
+                margin-left: 0.5em;
+                font-size: 1.4rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            hr {
+                width: 40px;
+                height: 2px;
+                background-color: $accent;
+                border: none;
+            }
+        }
+
+        .offer-title {
+            font-size: 2.5rem;
+            color: $white-t;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5em;
+            text-align: center;
+        }
+        .about-description{
+          color: $white-t;
+        }
+        .features-grid{
+          margin-top: 2em;
+          display: flex;
+          flex-direction: column;
+          .feature-item{
+            display: flex;
+            margin-top: 1.8em;
+            flex-direction: column;
+            align-items: flex-start;
+            .feature-number{
+              font-size: 1.8rem;
+              padding: 0.5em;
+              color: $white-t;
+              font-weight: bold;
+              letter-spacing: 1px;
+              border: 1px solid $gold;
+            }
+            h4{
+              font-size: 1.7rem;
+              margin: 0.3em 0;
+              color: $gold;
+            }
+            p{
+              font-size: 1.6rem;
+              color: $white-t;
+            }
+          }
+        }
+        .about-actions{
+          display: flex;
+          justify-content: center;
+          margin: 4em auto 0;
+          .btn-primary{
+            padding: 1em 2em;
+                    background-color: $bcg;
+                    color: $white-t;
+                    text-decoration: none;
+                      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); // shadow-2xl
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    font-size: 1.5rem;
+                    transition: all 0.3s ease;
+                    letter-spacing: 0.5px;
+                    .fa-solid{
+                      margin-right: 0.3em;
+                    }
+                      }
+                    .btn-primary:hover {
+                        background-color: #031f41;
+                        transform: scale(1.05);
+                        text-decoration: none;
+                    }
+        }
+    }
+  }
+}
+
+.trust-section{
+  padding: 7em 2em 4em;
+  background-color: $navy;
+  .offer-decoration-text{
+    color: $slate-400;
+  }
+  .offer-title{
+    color: $white-t
+  }
+  .trust-image{
+    display: none;
+  }
+  .features-boxs{
+    margin-top: 2.5em;
+    .feature-item{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      margin: 2em 1em;
+      .fa-solid{
+        color: $accent;
+        font-size: 2rem;
+        padding: 0.55em;
+        border: 1px solid $slate-400;
+        border-radius: 50%;
+      }
+      .feature-title{
+        font-size: 1.7rem;
+        color: $slate-300;
+        margin-top: 0.5em;
+      }
+      .feature-text{
+        font-size: 1.55rem;
+        color: $slate-400;
+        text-align: center;
+      }
+    }
+    .cta-box{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2em auto;
+  .cta-button{
+    text-decoration: none;
+  }      
+    }
+  }
+}
+.booking-section {
+    padding: 6em 2em 4em;
+    background-color: $white-t; // Jasne, nowoczesne tło
+    .booking-card {
+        background: #ffffff;
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e2e8f0;
+        padding: 4em 0em 0em;
+    }
+
+    .booking-content {
+       padding: 0 1.5em;
+        
+
+        h2 {
+          text-align: center;
+            font-weight: 800;
+            color: $navy;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+          text-align: center;
+            color: $slate-400;
+            margin-bottom: 30px;
+        }
+    }
+    .btn-booking {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        gap: 10px;
+        background-color: $gold; // Twój kolor secondary
+        color: $white-t;
+        padding: 16px 32px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: transform 0.2s, background-color 0.2s;
+        margin-bottom: 1.5em;
+        &:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+    }
+
+    .booking-info {
+        background-color: $navy; // Ciemny akcent agencji
+       
+        color: $white-t;
+           padding: 2em 1.5em;
+        display: flex;
+        align-items: center;
+      text-align: center;
+        ul {
+            list-style: none;
+            padding: 0;
+
+            li {
+                margin-bottom: 15px;
+
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 1.5rem;
+
+                i { color: $gold; }
+            }
+        }
+    }
+}
+.testimonials{
+  padding: 6em 1.5em;
+  .testimonials-header{
+   .offer-decoration {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            color: $bcg;
+            font-weight: bold;
+            margin-bottom: 0em;
+
+            .offer-decoration-text {
+                margin-left: 0.5em;
+                font-size: 1.4rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            hr {
+                width: 40px;
+                height: 2px;
+                background-color: $accent;
+                border: none;
+            }
+        }
+        .section-title{
+            font-size: 2.5rem;
+            color: $bcg;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5em;
+            text-align: center;
+        }
+  }
+.testimonials-grid{
+  display: flex;
+  flex-direction: column;
+  .testimonial-card{
+    margin-top: 1.5em;
+    background-color: $white-t;
+    padding: 2em 1em;
+    .testimonial-card-rating{
+      .star{
+        color: $accent;
+        font-size: 2.2rem;
+      }
+    }
+    &__text {
+    color: $text;
+
+    margin: 0.5em 0 1em;
+    transition: color 0.5s;
+    }
+    .testimonial-card-footer{
+      display: flex;
+    align-items: center;
+    
+    }
+      &__line {
+    width: 2.5rem;
+    height: 4px;
+    background-color: $accent;
+    margin-right: 1rem;
+  }
+  &__name{
+    font-size: 1.65rem;
+    font-weight: bold;
+    color: $text;
+  }
+  }
+  
+}
+.testimonials-link{
+    display: flex;
+    justify-content: center;
+                  
+                   
+                      margin: 2em auto 1em;
+                      .testimonials-btn{
+                          padding: 1em 2em;
+                    background-color: $bcg;
+                    color: $white-t;
+                    text-decoration: none;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    font-size: 1.5rem;
+                    transition: all 0.3s ease;
+                    letter-spacing: 0.5px;
+                    .fa-solid{
+                      margin-left: 0.3em;
+                    }
+                      }
+                    .testimonials-btn:hover {
+                        background-color: #031f41;
+                        transform: scale(1.05);
+                        text-decoration: none;
+                    }
+}
+}
+:root {
+    --dark-bg: #1a1a1a;
+    --card-bg: #262626;
+    --accent-color: #e31e24; /* Czerwień NASCAR */
+    --text-main: #ffffff;
+    --text-muted: #b3b3b3;
+}
+
+.contact-section {
+    background-color: $white-t;
+    padding: 10em 2em 5em;
+    position: relative;
+       .cnt-card{
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        color: $text;
+        
+        margin: 1em 0;
+        text-decoration: none;
+      box-shadow: 2px 6px 16px rgba(0, 0, 0, 0.1);
+        padding: 0.8em 1em;
+        background-color: white;
+        border-radius: 16px;
+        transition: all .3s ease-in;
+        .cnt-icon{
+          border-radius: 16px;
+         background-color: $white-t;
+          padding: 0.8em;
+          transition: all .3s ease;
+          i{
+            color: $gold;
+            font-size: 2rem;
+            font-weight: bold;
+          }
+        }
+        .cnt-text{
+          margin-left: 1em;
+          .cnt-title{
+            font-size: 1rem;
+            text-transform: uppercase;
+          }
+          .cnt-value{
+            font-size: 1.55rem;
+            font-weight: bold;
+          }
+        }
+        .fa-arrow-right{
+          position: absolute;
+          right: 20px;
+          color: rgba($gold, 0.5);
+          font-size: 1.6rem;
+          transition: all .3s ease-in;
+        }
+      }
+      .cnt-card:hover{
+        box-shadow: 2px 8px 20px rgba(0, 0, 0, 0.1);
+       
+         .cnt-icon{
+          transform: scale(1.02);
+         }
+          .fa-arrow-right{
+            color: $gold;
+          }
+      }
+.contact-grid {
+   .contact-card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    transition: all .3s ease;
+    margin: 1.5em 1em;
+    padding: 2em 1em;
+      
+.icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+      .contact-card-title{
+        transform: skewX(-15deg);
+        background-color: $bcg;
+        font-size: 1.8rem;
+        padding: 0.5em;
+        color: $white-t;
+        text-align: center;
+      }
+      
+
+.phone-link {
+    display: block;
+    font-size: 1.65rem;
+    padding: 0.5em;
+    margin: 0.5em 0;
+    font-weight: bold;
+    color: $text; 
+    text-decoration: none;
+    transition: color 0.2s;
+    .fa-solid{
+      margin-right: 1em;
+      color: $navy;
+      font-size: 1.8rem;
+    }
+}
+
+.phone-link:hover {
+    color: $gold;
+}
+.hours{
+  font-size: 1.5rem;
+  span{
+    font-weight: bold;
+  }
+}
+   }
+   .contact-card:hover{
+    transform: translateY(-5px);
+   }
+}
+}
+.services-section {
+  padding: 6em 2em;
+  position: relative;
+
+  .section-header {
+    margin-bottom: 4em;
+    text-align: center;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); // Mobilki
+    gap: 2.5em;
+    
+    // Desktop 3x3
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .service-card {
+    background-color: $white-t;
+    padding: 3em 2em;
+    border-bottom: 3px solid transparent;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.07);
+      transform: translateY(-10px);
+      
+    }
+
+    &.highlight {
+        background-color: rgba($gold, 0.05);
+        border: 1px solid rgba($gold, 0.2);
+    }
+
+    .service-icon-box {
+      width: 60px;
+      height: 60px;
+      border: 1px solid $accent;
+      display: flex;
+      transform: skewX(-15deg);
+      align-items: center;
+      box-shadow: 2px 6px 8px rgba(0, 0, 0, 0.05);
+      justify-content: center;
+      margin-bottom: 1.5em;
+      
+      i {
+        font-size: 2.2rem;
+        color: $gold;
+      }
+    }
+
+    h4 {
+      font-size: 1.6rem;
+      color: $navy;
+      text-transform: uppercase;
+      margin-bottom: 1em;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    p {
+      font-size: 1.5rem;
+      color: $text;
+      opacity: 0.8;
+      line-height: 1.6;
+      margin-bottom: 2em;
+      flex-grow: 1;
+    }
+
+    .service-links {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-around;
+        align-items: center;
+      width: 100%;
+      .link-more {
+        color: $navy;
+        text-decoration: none;
+          font-size: 1.4rem;
+        text-transform: uppercase;
+        font-weight: bold;
+        transition: color 0.3s;
+        &:hover {
+          color: $gold;
+        }
+      }
+
+      .link-book {
+        background-color: $gold;
+        color: $navy;
+        font-weight: 800;
+        border: 1px solid $gold;
+        padding: 0.6em 1.2em;
+        text-decoration: none;
+        font-size: 1.4rem;
+        text-transform: uppercase;
+        font-weight: bold;
+        transition: all 0.3s;
+
+        &:hover {
+         
+          color: $white-t;
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+$red: #dc2626;
+$gold: #facc15;
+$slate-100: #f1f5f9;
+$slate-300: #cbd5e1;
+$slate-500: #64748b;
+$slate-600: #475569;
+$slate-700: #334155;
+#premio {
+  padding: 6em 0;
+  background: $white-t;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5em;
+}
+
+
+/* GRID */
+
+.grid-main {
+ 
+}
+
+
+/* LEFT */
+
+.left {
+}
+
+
+/* LABEL */
+
+.partner-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.label-box {
+  background: $gold;
+  color: $bcg;
+  padding: 0.5rem 1.5rem;
+  font-weight: bold;
+  transform: skewX(-15deg);
+
+  span {
+    display: inline-block;
+    transform: skewX(15deg);
+  }
+}
+
+.line {
+  height: 1px;
+  background: $gold;
+  flex: 1;
+}
+
+
+/* TITLE */
+
+.premio-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: $navy;
+  text-transform: uppercase;
+  margin-bottom: 1em;
+  span {
+    color: $gold;
+  }
+}
+
+
+/* TEXT */
+
+.subtitle {
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: $text;
+  margin-bottom: 1.5rem;
+}
+
+.description {
+  color: $slate-600;
+  
+  margin-bottom: 3rem;
+}
+
+
+/* WIDGETS */
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.widget {
+  border: 2px solid $bcg;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    background: $navy;
+
+    h4 {
+      color: white;
+    }
+
+    p {
+      color: #cbd5e1;
+    }
+
+    i {
+      color: $gold;
+    }
+  }
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+
+  i {
+    font-size: 1.8rem;
+    color: $gold;
+    transition: 0.3s;
+  }
+
+  h4 {
+    font-weight: 700;
+    color: $navy;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: 0.3s;
+  }
+}
+
+.widget p {
+  font-size: 1.3rem;
+  color: $slate-500;
+  transition: 0.3s;
+}
+
+
+/* RIGHT */
+
+.right {
+  margin-top: 2.5em;
+}
+
+
+/* FRAME */
+
+
+.image-box {
+  position: relative;
+  z-index: 2;
+  width: 300px;
+  max-width: 450px;
+  margin: 0em auto;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  transition: 0.5s;
+}
+
+.image-box:hover img {
+  filter: grayscale(0);
+}
+
+
+
+
+$slate-400: #94a3b8;
+$slate-700: #334155;
+$slate-800: #1e293b;
+
+.main-footer {
+  background-color: $navy;
+  color: white;
+
+  .footer-map {
+    width: 100%;
+    height: 400px;
+    filter: grayscale(1) brightness(0.75);
+    transition: all 1s ease;
+    
+    &:hover {
+      filter: grayscale(0) brightness(1);
+    }
+
+    iframe {
+      display: block;
+    }
+  }
+
+  .footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 6em 2em 2em; // py-16 px-6
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  // Kolumna z Logo
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+
+    .logo-img {
+     width: 180px;
+          height: 100%;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+
+      .accent {
+        color: $accent;
+      }
+    }
+  }
+
+  .footer-description {
+    color: $slate-400;
+    font-weight: bold;
+    font-size: 1.5rem;
+  }
+  // Wspólne style dla kolumn
+  .column-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: inline-block;
+    border-bottom: 2px solid $gold;
+    padding-bottom: 2px;
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: $slate-400;
+    font-size: 1.6rem;
+    font-weight: bold;
+
+   
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s;
+
+      &:hover {
+        color: $gold;
+      }
+    }
+
+    li {
+      cursor: pointer;
+      transition: color 0.3s;
+
+      &:hover {
+        color: $gold;
+      }
+    }
+  }
+
+  .contact-details {
+    font-style: normal;
+    color: $slate-400;
+    font-size: 1.6rem;
+    display: flex;
+    font-weight: bold;
+    flex-direction: column;
+    gap: 16px;
+    .fa-solid{
+    margin-right: 0.2em;
+    color: $accent;
+    font-weight: bold;
+   }
+  }
+
+  .footer-bottom {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid $slate-800;
+    text-align: center;
+    color: #64748b; // slate-500
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+}
+
+
+@media (min-width: 768px) {
+ .offer-decoration {
+            .offer-decoration-text {
+                font-size: 1.4rem;
+            }
+            hr {
+                width: 50px;
+                height: 2px;
+            }
+        }
+        .offer-title {
+            font-size: 2.8rem;
+        }
+.top-section{
+  .navbar{ 
+    .navbar-mobile{
+        padding: 1em 1em;
+        .logo-link{
+            padding: 0.7em;
+        }
+        .navbar-toggle{
+        height: 50px;
+        width: 50px;
+          span {
+          height: 3.2px;
+          }
+        }
+    }  
+    .menu-mobile{
+        height: 85vh;
+        padding: 3.5em 1em 1em;
+        .menu-mobile-list{
+            margin-top: 4.5em;
+            .menu-item{
+                padding: 1.2em;
+                .menu-link{
+                  font-size: 1.7rem;
+                }
+            }
+        }
+        .booking{
+            margin: 2.5em auto 1em;
+            width: 60%;
+            .booking-link{
+                padding: 0.8em 1.5em;
+                font-size: 1.5rem;
+            }
+        }
+    }
+  }
+  .site-header{
+   .header-box{
+    padding: 2em 1em;
+    .header-title{
+      font-size: 3.2rem;
+    }
+    .header-text{
+      width: 80%;
+    }
+    .header-btn{
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      width: 55%;
+      .header-link{
+        margin-top: 1.5em;
+        padding: 0.7em 1.2em;
+        font-size: 1.6rem;
+      }
+    }
+   }
+  }
+}
+.counter-section{
+  padding: 0em 2em 3em;
+  .counters-list{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align:left;
+    .counter-item{
+      width: 33%;
+      .counter{
+        font-size: 6rem;
+      }
+      .counter-info{
+        font-size: 1.6rem;
+      }
+    }
+  }
+}
+.offer-section {
+    .offer-header {
+        margin-bottom: 3em;
+        .offer-decoration {
+            .offer-decoration-text {
+                font-size: 1.6rem;
+            }
+            hr {
+                width: 40px;
+                height: 2px;
+            }
+        }
+        .offer-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5em;
+        }
+        .offer-subtitle {
+           font-size: 1.65rem;
+        }
+    }
+    .offer-grid {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        .offer-card {
+          width: 45%;
+            margin-bottom: 2em;
+            .offer-card-header {
+                margin-bottom: 1.5em;
+                .offer-image-wrapper {
+                    width: 100%;
+                    height: 250px;
+                    margin-bottom: 1.5em;
+                }
+                .offer-card-title {
+                    font-size: 2.2rem;
+                }
+            }
+            .offer-card-body {
+              padding: 0em 2em;
+              margin-bottom: 2.5em;
+                .offer-services-list {
+                    .offer-service-item {
+                        margin-bottom: 1em;
+                        font-size: 1.6rem;
+                        i {
+                            font-size: 2rem;
+                            margin-right: 0.5em;
+                            margin-top: 0.2em;
+                        }
+                    }
+                }
+            }
+
+            .offer-card-footer {
+              padding: 0 0 2em;
+                .offer-btn {
+                    padding: 0.8em 2.5em;
+                    font-size: 1.5rem;
+                }
+            }
+        }
+    }
+}
+}
+
+
+
+@media (min-width: 992px) {
+
+.offer-decoration {
+            .offer-decoration-text {
+                font-size: 1.4rem;
+            }
+            hr {
+                width: 50px;
+                height: 2px;
+            }
+        }
+        .offer-title {
+            font-size: 3.2rem;
+        }
+
+.top-section{
+  .navbar{ 
+    background-color: transparent;
+  .navbar-mobile{
+      display: none;
+  }
+  .navbar-desktop{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5em 0.5em; 
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    .company-link{
+      width: 20%;
+      .logo-link{
+        .logo-photo{
+          background-color: transparent;
+          width: 170px;
+          height: 100%;
+        }
+      }
+    }
+    .menu-desktop{
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 55%;
+      .menu-item{
+        list-style: none;
+        .menu-link{
+          text-transform: uppercase;
+          font-size: 1.5rem;
+          font-weight: bold;
+          text-decoration: none;
+          padding-bottom: 0.3em;
+          text-decoration: none;
+          letter-spacing: 0.5px;
+          color: $white-t;
+          transition: all .3s ease-in;
+          border: none;
+        }
+        .menu-link:hover{
+         
+          color: $gold;
+        }
+      }
+    }
+    .booking-desktop{
+      display: flex;
+      justify-content: flex-end;
+      width: 20%;
+      .booking-desktop-link{
+        font-size: 1.4rem;
+         transform: skewX(-15deg);
+        padding: 0.8em 1em;
+        background-color: $accent;
+        color: $bcg;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+        transition: all .3s ease-in;
+        .fa-regular{
+          margin-right: 0.2em;
+        }
+      }
+       .booking-desktop-link:hover{
+        background-color: $gold;
+       }
+    }
+  }
+  }
+  .site-header{
+    height: 90vh;
+   .header-box{
+    padding: 2em 1em;
+    .header-title{
+      font-size: 3.8rem;
+    }
+    .header-text{
+      width: 70%;
+    }
+     .google-reviews-widget {
+      position: absolute;
+  display: inline-block;
+  bottom: -100px;
+  right: 30px;
+  padding: 1.5em 1.2em;
+  background: #f3f7fc;
+  border-radius: 16px; // Zaokrąglony kształt pigułki
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  .google-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+
+  .stars {
+    color: #fbbf24; // Złote gwiazdki
+    font-size: 1rem;
+    display: flex;
+    gap: 2px;
+   
+  }
+  .rating-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #475569;
+    
+  }
+}
+    .header-btn{
+      width: 44%;
+      .header-link{
+        margin-top: 1.5em;
+        padding: 0.8em 1.5em;
+        font-size: 1.6rem;
+      }
+    }
+   }
+   
+.white-block{
+    height: 45px;
+    width: 90%;
+}
+  }
+}
+.counter-section{
+  .counters-list{
+    width: 80%;
+    .counter-item{
+      .counter{
+        font-size: 6rem;
+      }
+      .counter-info{
+        font-size: 1.75rem;
+      }
+    }
+  }
+}
+.offer-section {
+    .offer-header {
+        margin-bottom: 3em;
+        .offer-decoration {
+          margin-bottom: 0.2em;
+            .offer-decoration-text {
+                font-size: 1.6rem;
+            }
+            hr {
+                width: 40px;
+                height: 2px;
+            }
+        }
+        .offer-title {
+            font-size: 2.8rem;
+            margin-bottom: 0.2em;
+        }
+        .offer-subtitle {
+           font-size: 1.7rem;
+        }
+    }
+    .offer-grid {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        .offer-card {
+          width: 30%;
+            margin-bottom: 2em;
+            .offer-card-header {
+                margin-bottom: 1.5em;
+                .offer-image-wrapper {
+                    width: 100%;
+                    height: 220px;
+                    margin-bottom: 1.5em;
+                }
+                .offer-card-title {
+                    font-size: 2rem;
+                }
+            }
+            .offer-card-body {
+              padding: 0em 2em;
+              margin-bottom: 2.5em;
+                .offer-services-list {
+                    .offer-service-item {
+                        margin-bottom: 1em;
+                        font-size: 1.5rem;
+                        i {
+                            font-size: 1.8rem;
+                            margin-right: 0.5em;
+                            margin-top: 0.2em;
+                        }
+                    }
+                }
+            }
+
+            .offer-card-footer {
+              padding: 0 0 2em;
+                .offer-btn {
+                    padding: 0.8em 2.5em;
+                    font-size: 1.5rem;
+                }
+            }
+        }
+    }
+}
+.about-section{
+  padding: 6em 2em;
+  .about-wrapper{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    .image-showcase {
+  position: relative;
+      max-width: 500px;
+      max-height: 500px;
+      margin: 0 auto;
+  .accent-box {
+    position: absolute;
+    top: -1rem;    // ok. 16px
+    left: -1rem;
+    width: 200px;   // w-24
+    height: 120px;  // h-24
+    background-color: $gold;
+   
+    z-index: 0;
+  }
+
+  // Główne zdjęcie
+  .main-photo {
+    position: relative;
+    z-index: 10;
+    width: 400px;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); // shadow-2xl
+  }
+
+  // Ciemna plakietka (-bottom-6 -right-6)
+  .experience-stat {
+    position: absolute;
+    bottom: -5.5rem; // ok. 24px
+    right: -1.5rem;
+    background-color: $navy;
+    padding: 2rem 1em;   // p-8
+   
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); // shadow-xl
+    z-index: 20;
+    color: $white-t;
+
+    .stat-number {
+      display: block;
+      font-size: 3.5rem; // text-4xl
+      font-weight: bold;
+      color: $gold;
+    }
+
+    .stat-label {
+      font-size: 1.2rem; // text-sm
+      font-weight: 300;    // font-light
+      text-transform: uppercase;
+      letter-spacing: 0.1em; // tracking-widest
+      white-space: nowrap;
+    }
+  }
+}
+    .about-content-side{
+      margin-top: 0em;
+      width: 50%;
+       .offer-decoration {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            .offer-decoration-text {
+                margin-left: 0.5em;
+                font-size: 1.4rem;
+            }
+            hr {
+                width: 50px;
+            }
+        }
+
+        .offer-title {
+            font-size: 2.8rem;
+            text-align:left;
+        }
+        .about-description{
+          color: $white-t;
+        }
+        .features-grid{
+          margin-top: 2em;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          .feature-item{
+            display: flex;
+            width: 45%;
+            margin: 1em 0.5em;
+            flex-direction: column;
+            align-items: flex-start;
+            .feature-number{
+              font-size: 1.7rem;
+            }
+            h4{
+              font-size: 1.6rem;
+            }
+            p{
+              font-size: 1.5rem;
+            }
+          }
+        }
+        .about-actions{
+          margin: 4em auto 0;
+          .btn-primary{
+            padding: 1em 2em;
+           
+                    font-size: 1.5rem;
+                      }
+        }
+    }
+  }
+}
+.testimonials{
+  padding: 7em 2em;
+  .testimonials-header{
+   .offer-decoration {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            color: $bcg;
+            font-weight: bold;
+            margin-bottom: 0em;
+
+            .offer-decoration-text {
+                margin-left: 0.5em;
+                font-size: 1.4rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            hr {
+                width: 40px;
+                height: 2px;
+                background-color: $accent;
+                border: none;
+            }
+        }
+        .section-title{
+            font-size: 3rem;
+            margin-bottom: 0.5em;
+        }
+  }
+.testimonials-grid{
+  display: flex;
+  flex-direction: row;
+  .testimonial-card{
+    margin: 0.5em 1em;
+    background-color: $white-t;
+    padding: 2em 1em;
+    .testimonial-card-rating{
+      .star{
+        font-size: 2rem;
+      }
+    }
+    &__text {
+    color: $text;
+
+    margin: 0.5em 0 1em;
+    }
+    .testimonial-card-footer{
+    }
+      &__line {
+    width: 2.5rem;
+    height: 4px;
+    margin-right: 1rem;
+  }
+  &__name{
+    font-size: 1.65rem;
+  }
+  }
+  
+}
+.testimonials-link{
+                      .testimonials-btn{
+                          padding: 0.8em 1.8em;
+                    font-size: 1.5rem;
+                      }
+}
+}
+
+.trust-section{
+  padding: 7em 2em 4em;
+  background-color: $navy;
+  .offer-title{
+    color: $white-t
+  }
+  .trust-content{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3.5em;
+  }
+  .trust-content-photo{
+    position: relative;
+   
+      margin: 0 auto;
+  .accent-box {
+    position: absolute;
+    top: -1rem;    // ok. 16px
+    left: -1rem;
+    width: 150px;   // w-24
+    height: 100px;  // h-24
+    background-color: $accent;
+   
+    z-index: 0;
+  }
+   .trust-image{
+    width: 350px;
+    object-fit: cover;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); // shadow-2xl
+    display: block;
+   
+     position: relative;
+    z-index: 10;
+   
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); // shadow-2xl
+  }
+  }
+ 
+  .features-boxs{
+    width: 55%;
+    margin-top: 0em;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  
+    .feature-item{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      margin: 1em 0;
+      width: 45%;
+      .fa-solid{
+        font-size: 1.8rem;
+        padding: 0.55em;
+      }
+      .feature-title{
+        font-size: 1.6rem;
+      }
+      .feature-text{
+        font-size: 1.5rem;
+      }
+    }
+    .cta-box{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1.5em auto 0;
+  .cta-button{
+    text-decoration: none;
+  }      
+    }
+  }
+}
+.booking-section {
+    padding: 7em 2em 4em;
+    background-color: $white-t; // Jasne, nowoczesne tło
+
+    .booking-card {
+      max-width: 900px;
+      background: #ffffff;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e2e8f0;
+        padding: 0em;
+        margin: 0 auto;
+        padding: 0em 0em 0em 0em;
+    }
+
+    .booking-content {
+       padding: 3em 1.5em;
+      width: 55%;
+
+        h2 {
+         
+            font-size: 2.5rem;
+           
+        }
+
+        p {
+          text-align: center;
+            color: $slate-400;
+            margin-bottom: 30px;
+        }
+    }
+    .btn-booking {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        width: 80%;
+        gap: 10px;
+        background-color: $gold; // Twój kolor secondary
+        color: $white-t;
+        padding: 16px 26px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.6rem;
+        transition: transform 0.2s, background-color 0.2s;
+        margin-bottom: 1.5em;
+        &:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+    }
+    .booking-info {
+           padding: 3em 1.5em;
+        ul {
+            li {
+                margin-bottom: 15px;
+                font-size: 1.6rem;
+                font-weight: bold;
+                color: $slate-300;
+            }
+        }
+    }
+}
+.contact-section {
+    background-color: $white-t;
+    padding: 10em 2em 5em;
+    position: relative;
+    .fast-cnt{
+      display: flex;
+      flex-direction: row;
+    }
+      .cnt-card{
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        color: $text;
+        width: 50%;
+        margin: 0 auto;
+        margin: 1em;
+       
+        .cnt-icon{
+          border-radius: 16px;
+         background-color: $white-t;
+          padding: 0.8em;
+          transition: all .3s ease;
+          i{
+            color: $gold;
+            font-size: 2rem;
+            font-weight: bold;
+          }
+        }
+        .cnt-text{
+          margin-left: 1em;
+          .cnt-title{
+            font-size: 1rem;
+            text-transform: uppercase;
+          }
+          .cnt-value{
+            font-size: 1.55rem;
+            font-weight: bold;
+          }
+        }
+        .fa-arrow-right{
+          position: absolute;
+          right: 20px;
+          color: rgba($gold, 0.5);
+          font-size: 1.6rem;
+          transition: all .3s ease-in;
+        }
+      }
+.contact-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  
+}
+}
+
+
+$red: #dc2626;
+$gold: #facc15;
+$slate-100: #f1f5f9;
+$slate-300: #cbd5e1;
+$slate-500: #64748b;
+$slate-600: #475569;
+$slate-700: #334155;
+#premio {
+  padding: 6em 0;
+  background: $white-t;
+}
+
+/* GRID */
+
+.grid-main {
+ display: flex;
+ flex-direction: row;
+ justify-content: space-between;
+ align-items: center;
+.left {
+  width: 60%;
+  
+.partner-label {
+  margin-bottom: 0.5em;
+  
+.label-box {
+  padding: 0.5rem 1.5rem;
+  font-size: 1.7rem;
+}
+.line {
+  height: 2px;
+}
+}
+
+.premio-title {
+  font-size: 3.2rem;
+  margin-bottom: 0em;
+}
+
+.subtitle {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  font-size: 1.7rem;
+}
+
+.widgets {
+ 
+.widget {
+  border: 2px solid $bcg;
+  padding: 1.5em 1em;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+
+.widget-header {
+
+  i {
+    font-size: 2.2rem;
+  }
+
+  h4 {
+    font-size: 1.7rem;
+  }
+}
+p{
+  font-size: 1.5rem;
+}
+}
+}
+}
+
+.right {
+  margin-top: 0em;
+  
+.image-box {
+  position: relative;
+  z-index: 2;
+  width: 400px;
+  max-width: 450px;
+  margin: 0em auto;
+}
+
+}
+}
+}
+
+
+@media (min-width: 1200px) {
+
+
+.offer-decoration {
+            .offer-decoration-text {
+                font-size: 1.6rem;
+            }
+            hr {
+                width: 60px;
+                height: 2px;
+            }
+        }
+        .offer-title {
+            font-size: 3.8rem;
+        }
+
+.top-section{
+  .navbar{ 
+  .navbar-desktop{
+    padding: 1.8em 0em; 
+    .company-link{
+      width: 18%;
+      .logo-link{
+        .logo-photo{
+          width: 180px;
+        }
+      }
+    }
+    .menu-desktop{
+      width: 55%;
+      .menu-item{
+        .menu-link{
+          font-size: 1.7rem;
+        }
+      }
+    }
+    .booking-desktop{
+      width: 18%;
+      .booking-desktop-link{
+        font-size: 1.4rem;
+        padding: 0.7em 1em;
+        letter-spacing: 0.8px;
+      }
+      }
+    }
+  }
+   .site-header{
+   .header-box{
+    padding: 2em 1em;
+    .header-decoration{
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      color: $white-t;
+      font-weight: bold;
+      .header-decoration-text{
+        margin-left: 0.2em;
+      }
+      hr{
+        width: 50px;
+      }
+    }
+    .header-title{
+      font-size: 5rem;
+    }
+    .header-text{
+      width: 60%;
+      font-size: 2rem;
+    }
+      .google-reviews-widget {
+      position: absolute;
+  display: inline-block;
+  bottom: -100px;
+  right: 0px;
+  padding: 2em 1.5em;
+  background: #f3f7fc;
+  border-radius: 16px; // Zaokrąglony kształt pigułki
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+        justify-content: center;
+        align-items: center;
+  .google-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+
+  .stars {
+    color: #fbbf24; // Złote gwiazdki
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+   width: 100%;
+  }
+  .rating-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    color: #475569;
+    
+  }
+}
+    .header-btn{
+      width: 40%;
+      .header-link{
+        margin-top: 1.5em;
+        padding: 0.8em 1.8em;
+        font-size: 1.7rem;
+      }
+    }
+   }
+  }
+}
+.counter-section{
+  padding: 0 2em 4em;
+  .counters-list{
+    width: 85%;
+    .counter-item{
+      .counter{
+        font-size: 8rem;
+      }
+      .counter-info{
+        font-size: 2.2rem;
+      }
+    }
+  }
+}
+.offer-section {
+    .offer-header {
+        margin-bottom: 4em;
+        .offer-decoration {
+          margin-bottom: 0em;
+            .offer-decoration-text {
+                font-size: 1.6rem;
+            }
+            hr {
+                width: 60px;
+                height: 2px;
+            }
+        }
+        .offer-title {
+            font-size: 3.8rem;
+            margin-bottom: 0em;
+        }
+        .offer-subtitle {
+           font-size: 1.8rem;
+        }
+    }
+    .offer-grid {
+        .offer-card {
+          width: 31%;
+            margin-bottom: 2em;
+            .offer-card-header {
+                margin-bottom: 1.5em;
+                .offer-image-wrapper {
+                    height: 240px;
+                    margin-bottom: 2em;
+                }
+                .offer-card-title {
+                    font-size: 2rem;
+                }
+            }
+            .offer-card-body {
+              padding: 0em 2em;
+              margin-bottom: 2em;
+                .offer-services-list {
+                    .offer-service-item {
+                        margin-bottom: 1em;
+                        font-size: 1.6rem;
+                        i {
+                            font-size: 2rem;
+                            margin-right: 0.5em;
+                            margin-top: 0.2em;
+                        }
+                    }
+                }
+            }
+
+            .offer-card-footer {
+              padding: 0 0 2em;
+                .offer-btn {
+                    padding: 0.8em 2.5em;
+                    font-size: 1.5rem;
+                }
+            }
+        }
+    }
+}
+.testimonials{
+  .testimonials-header{
+   .offer-decoration {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            color: $bcg;
+            font-weight: bold;
+            margin-bottom: 0em;
+
+            .offer-decoration-text {
+                margin-left: 0.5em;
+                font-size: 1.4rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            hr {
+                width: 40px;
+                height: 2px;
+                background-color: $accent;
+                border: none;
+            }
+        }
+        .section-title{
+            font-size: 4rem;
+            margin-bottom: 0.5em;
+        }
+  }
+.testimonials-grid{
+  .testimonial-card{
+    margin: 0.5em 1em;
+    background-color: $white-t;
+    padding: 3em 1.5em;
+    .testimonial-card-rating{
+      .star{
+        font-size: 1.8rem;
+      }
+    }
+    &__text {
+    color: $text;
+    font-size: 1.7rem;
+    margin: 0.3em 0 1em;
+    }
+    .testimonial-card-footer{
+    }
+      &__line {
+    width: 2.5rem;
+    height: 4px;
+    margin-right: 1rem;
+  }
+  &__name{
+    font-size: 1.7rem;
+  }
+  }
+  
+}
+.testimonials-link{
+                      .testimonials-btn{
+                          padding: 0.8em 1.8em;
+                    font-size: 1.5rem;
+                      }
+}
+}
+.about-section{
+  padding: 8em 2em;
+  .about-wrapper{
+    .image-showcase {
+      max-width: 700px;
+      max-height: 500px;
+      margin: 0 auto;
+  .accent-box {
+    position: absolute;
+    top: -1rem;    // ok. 16px
+    left: -1rem;
+    width: 250px;   // w-24
+    height: 160px;  // h-24
+  }
+
+  // Główne zdjęcie
+  .main-photo {
+    position: relative;
+    z-index: 10;
+    width: 550px;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); // shadow-2xl
+  }
+
+  // Ciemna plakietka (-bottom-6 -right-6)
+  .experience-stat {
+    position: absolute;
+    bottom: -5.5rem; // ok. 24px
+    right: -1.5rem;
+    background-color: $navy;
+    padding: 2rem 1em;   // p-8
+   
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); // shadow-xl
+    z-index: 20;
+    color: $white-t;
+
+    .stat-number {
+      display: block;
+      font-size: 4.5rem; // text-4xl
+      font-weight: bold;
+      color: $gold;
+    }
+
+    .stat-label {
+      font-size: 1.2rem; // text-sm
+      font-weight: 300;    // font-light
+      text-transform: uppercase;
+      letter-spacing: 0.1em; // tracking-widest
+      white-space: nowrap;
+    }
+  }
+}
+    .about-content-side{
+      margin-top: 0em;
+      width: 45%;
+       .offer-decoration {
+            .offer-decoration-text {
+                margin-left: 0.5em;
+                font-size: 1.4rem;
+            }
+            hr {
+                width: 50px;
+            }
+        }
+
+        .offer-title {
+            font-size: 3.5rem;
+            text-align:left;
+        }
+        .about-description{
+          color: $white-t;
+        }
+        .features-grid{
+          margin-top: 1.5em;
+          .feature-item{
+            width: 45%;
+            margin: 1em 0.5em;
+            .feature-number{
+              font-size: 1.7rem;
+            }
+            h4{
+              font-size: 1.6rem;
+            }
+            p{
+              font-size: 1.5rem;
+            }
+          }
+        }
+        .about-actions{
+          margin: 2em auto 0;
+          .btn-primary{
+            padding: 1em 2em;
+           
+                    font-size: 1.5rem;
+                      }
+        }
+    }
+  }
+}
+
+.trust-section{
+  padding: 7em 2em 6em;
+  .trust-content{
+    margin-top: 3.5em;
+  }
+  .trust-content-photo{
+    position: relative;
+    
+      margin: 0 auto;
+  .accent-box {
+    position: absolute;
+    top: -1rem;    // ok. 16px
+    left: -1rem;
+    width: 200px;   // w-24
+    height: 150px;  // h-24
+   background-color: $gold;
+   
+    z-index: 0;
+  }
+   .trust-image{
+    width: 450px;
+  }
+  }
+  .features-boxs{
+    width: 55%;
+    margin-top: 0em;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+   
+    .feature-item{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      margin: 1em 0;
+      width: 45%;
+      .fa-solid{
+        font-size: 2rem;
+        padding: 0.55em;
+        color: $gold;
+      }
+      .feature-title{
+        font-size: 1.75rem;
+      }
+      .feature-text{
+        font-size: 1.6rem;
+      }
+    }
+    .cta-box{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2.5em auto 0;
+
+  .cta-button{
+    font-size: 1.65rem;
+    text-decoration: none;
+  }      
+    }
+  }
+}
+
+}
+
